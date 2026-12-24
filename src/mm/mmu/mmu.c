@@ -268,7 +268,8 @@ static void invalidate_user_span(uint64_t va, uint64_t pages) {
                          "tlbi vae1, %0\n\t"
                          "dsb ish\n\t"
                          "isb"
-                         :: "r"(g >> 12));
+                         :: "r"(g >> 12)
+                         : "memory");
   }
 }
 
